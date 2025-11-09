@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jarvis - Empathetic Voice Assistant</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Meta tags for accessibility -->
+    <meta name="description" content="Jarvis - An empathetic voice assistant for emotional support">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <h1 class="text-3xl md:text-4xl font-bold text-center">Jarvis</h1>
+            <p class="text-center mt-2 text-indigo-100">Your empathetic voice assistant</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Chat Container -->
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+            <div class="flex flex-col md:flex-row h-[600px] md:h-[700px]">
+                <!-- Left Column: Chat History -->
+                <div class="flex-1 overflow-y-auto p-6 border-r border-gray-200 bg-gray-50">
+                    <div id="chatHistory" class="space-y-4">
+                        <div class="text-center text-gray-500 py-8">
+                            <p class="text-lg">Welcome to Jarvis</p>
+                            <p class="text-sm mt-2">Tap the microphone or type a message to start</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Input Area -->
+                <div class="w-full md:w-96 p-6 flex flex-col bg-white">
+                    <!-- Feelings Chips -->
+                    <div class="mb-4">
+                        <p class="text-sm text-gray-600 mb-2">How are you feeling?</p>
+                        <div class="flex flex-wrap gap-2">
+                            <button class="feeling-chip px-3 py-1 rounded-full text-sm bg-indigo-100 text-indigo-700 hover:bg-indigo-200 transition-colors" data-feeling="anxious">Anxious</button>
+                            <button class="feeling-chip px-3 py-1 rounded-full text-sm bg-purple-100 text-purple-700 hover:bg-purple-200 transition-colors" data-feeling="lonely">Lonely</button>
+                            <button class="feeling-chip px-3 py-1 rounded-full text-sm bg-pink-100 text-pink-700 hover:bg-pink-200 transition-colors" data-feeling="stressed">Stressed</button>
+                            <button class="feeling-chip px-3 py-1 rounded-full text-sm bg-blue-100 text-blue-700 hover:bg-blue-200 transition-colors" data-feeling="sad">Sad</button>
+                            <button class="feeling-chip px-3 py-1 rounded-full text-sm bg-green-100 text-green-700 hover:bg-green-200 transition-colors" data-feeling="happy">Happy</button>
+                        </div>
+                    </div>
+
+                    <!-- Text Input -->
+                    <div class="mb-4">
+                        <textarea 
+                            id="messageInput" 
+                            placeholder="Type your message here or use voice..."
+                            class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+                            rows="3"
+                        ></textarea>
+                    </div>
+
+                    <!-- Voice Controls -->
+                    <div class="mb-4 space-y-3">
+                        <!-- Speak Button -->
+                        <button 
+                            id="speakButton" 
+                            class="w-full py-4 bg-gradient-to-r from-indigo-500 to-purple-500 text-white rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition-all transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2"
+                            aria-label="Hold to speak"
+                        >
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
+                            </svg>
+                            <span id="speakButtonText">Hold to Speak</span>
+                        </button>
+
+                        <!-- Listening Indicator -->
+                        <div id="listeningIndicator" class="hidden text-center">
+                            <div class="pulse-ring mx-auto mb-2"></div>
+                            <p class="text-indigo-600 font-medium">Listening...</p>
+                        </div>
+
+                        <!-- Send Button -->
+                        <button 
+                            id="sendButton" 
+                            class="w-full py-3 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition-colors flex items-center justify-center gap-2"
+                            aria-label="Send message"
+                        >
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                            </svg>
+                            Send
+                        </button>
+                    </div>
+
+                    <!-- Voice Settings -->
+                    <div class="border-t border-gray-200 pt-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <label class="text-sm text-gray-600">Voice On/Off</label>
+                            <button id="voiceToggle" class="toggle-switch active" aria-label="Toggle voice">
+                                <span class="toggle-slider"></span>
+                            </button>
+                        </div>
+                        
+                        <div>
+                            <label class="text-sm text-gray-600 block mb-1">Voice</label>
+                            <select id="voiceSelect" class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="">Default</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="text-sm text-gray-600 block mb-1">
+                                Speech Rate: <span id="rateValue">1.0</span>
+                            </label>
+                            <input type="range" id="rateSlider" min="0.5" max="2" step="0.1" value="1" class="w-full">
+                        </div>
+                        
+                        <div>
+                            <label class="text-sm text-gray-600 block mb-1">
+                                Volume: <span id="volumeValue">1.0</span>
+                            </label>
+                            <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="1" class="w-full">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Crisis Card Modal -->
+    <div id="crisisCard" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 animate-fade-in">
+            <h2 class="text-2xl font-bold text-red-600 mb-4">Crisis Support Resources</h2>
+            <p class="text-gray-700 mb-6" id="crisisMessage"></p>
+            
+            <div class="space-y-3">
+                <a id="emergencyButton" href="tel:" class="block w-full py-3 bg-red-600 text-white rounded-lg font-semibold text-center hover:bg-red-700 transition-colors">
+                    Call Emergency Services
+                </a>
+                <a id="crisisHotlineButton" href="tel:" class="block w-full py-3 bg-indigo-600 text-white rounded-lg font-semibold text-center hover:bg-indigo-700 transition-colors">
+                    Contact Crisis Hotline
+                </a>
+                <button id="closeCrisisCard" class="block w-full py-3 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-colors">
+                    Close
+                </button>
+            </div>
+            
+            <p class="text-xs text-gray-500 mt-4 text-center">
+                Note: Location sharing is disabled by default for privacy
+            </p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>
+

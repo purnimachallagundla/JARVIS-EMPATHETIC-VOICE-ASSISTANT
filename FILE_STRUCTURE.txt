@@ -1,0 +1,83 @@
+Jarvis Project Structure
+============================
+
+jarvis/
+│
+├── .mvn/                              # Maven Wrapper
+│   └── wrapper/
+│       ├── maven-wrapper.jar
+│       └── maven-wrapper.properties
+│
+├── docs/                              # Documentation
+│   ├── PROJECT_STRUCTURE.md          # Detailed structure documentation
+│   ├── ARCHITECTURE.md                # Architecture overview
+│   └── FILE_STRUCTURE.txt             # This file
+│
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/
+│   │   │       └── voiceassistant/
+│   │   │           ├── JarvisApplication.java
+│   │   │           │
+│   │   │           ├── controller/    # REST Controllers
+│   │   │           │   └── MessageController.java
+│   │   │           │
+│   │   │           ├── model/         # Data Transfer Objects
+│   │   │           │   ├── MessageRequest.java
+│   │   │           │   └── MessageResponse.java
+│   │   │           │
+│   │   │           └── service/       # Business Logic Services
+│   │   │               ├── ResponseService.java
+│   │   │               ├── SafetyService.java
+│   │   │               └── SessionService.java
+│   │   │
+│   │   └── resources/
+│   │       ├── application.properties # Configuration
+│   │       └── static/                # Frontend Static Files
+│   │           ├── index.html         # Main HTML page
+│   │           ├── css/               # Stylesheets
+│   │           │   └── styles.css
+│   │           └── js/                # JavaScript
+│   │               └── app.js
+│   │
+│   └── test/
+│       └── java/
+│           └── com/
+│               └── voiceassistant/
+│                   ├── controller/
+│                   │   └── MessageControllerTest.java
+│                   └── service/
+│                       └── SafetyServiceTest.java
+│
+├── target/                             # Build Output (Generated)
+│   ├── classes/                       # Compiled classes
+│   ├── test-classes/                  # Compiled test classes
+│   └── jarvis-1.0.0.jar           # Final JAR
+│
+├── .gitignore                          # Git ignore rules
+├── mvnw.cmd                            # Maven Wrapper (Windows)
+├── pom.xml                             # Maven configuration
+└── README.md                           # Main documentation
+
+File Organization:
+==================
+
+Backend (Java):
+- Root: com.voiceassistant
+  - controller/     → REST API endpoints
+  - model/          → Data Transfer Objects
+  - service/        → Business logic
+
+Frontend (Static):
+- static/           → Root of static file serving
+  - index.html      → Main entry point (served at /)
+  - css/            → Stylesheets
+  - js/             → JavaScript files
+
+Configuration:
+- application.properties → All configurable settings
+
+Tests:
+- Mirrors source structure in src/test/
+
